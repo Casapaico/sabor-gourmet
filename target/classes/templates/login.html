@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sabor Gourmet</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        .login-left {
+            background: linear-gradient(135deg, #2c3e50, #d4af37);
+            color: white;
+            padding: 60px 40px;
+        }
+        
+        .login-right {
+            padding: 60px 40px;
+        }
+        
+        .login-logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn-login {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row login-container">
+            <div class="col-md-6 login-left d-none d-md-block">
+                <div class="text-center">
+                    <i class="bi bi-shop login-logo"></i>
+                    <h1 class="mb-4">Sabor Gourmet</h1>
+                    <p class="lead">Sistema de Gestión de Restaurante</p>
+                    <hr class="my-4" style="border-color: rgba(255,255,255,0.3);">
+                    <p><i class="bi bi-shield-check me-2"></i> Sistema Seguro</p>
+                    <p><i class="bi bi-speedometer2 me-2"></i> Rápido y Eficiente</p>
+                    <p><i class="bi bi-graph-up me-2"></i> Control Total</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 login-right">
+                <h2 class="text-center mb-4">Iniciar Sesión</h2>
+                
+                <div th:if="${param.error}" class="alert alert-danger">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    Usuario o contraseña incorrectos
+                </div>
+                
+                <div th:if="${param.logout}" class="alert alert-success">
+                    <i class="bi bi-check-circle"></i>
+                    Has cerrado sesión exitosamente
+                </div>
+                
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-4">
+                        <label for="username" class="form-label">
+                            <i class="bi bi-person"></i> Usuario
+                        </label>
+                        <input type="text" class="form-control form-control-lg" 
+                               id="username" name="username" 
+                               placeholder="Ingrese su usuario" required autofocus>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label">
+                            <i class="bi bi-lock"></i> Contraseña
+                        </label>
+                        <input type="password" class="form-control form-control-lg" 
+                               id="password" name="password" 
+                               placeholder="Ingrese su contraseña" required>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg btn-login">
+                            <i class="bi bi-box-arrow-in-right"></i> Ingresar
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-4 text-center text-muted">
+                    <small>
+                        <i class="bi bi-info-circle"></i> 
+                        Usuarios de prueba: admin/mozo/cocinero/cajero (contraseña: 123456)
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
